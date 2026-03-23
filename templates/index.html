@@ -28,10 +28,8 @@
     </div>
 
     <script>
-        // Use Jinja to safely pass the Python dictionary to JavaScript
         const chartData = {{ chart_data | tojson | safe }};
         
-        // Extract labels (X-axis) and data (Y-axis)
         const labels = Object.keys(chartData);
         const dataValues = Object.values(chartData);
 

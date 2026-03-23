@@ -7,15 +7,13 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Fetch the key securely
 API_KEY = os.getenv("GEMINI_API_KEY")
 
 app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
 def index():
-    # 1. INITIALIZE ALL VARIABLES HERE
-    # This ensures they exist even on a standard GET request (page load)
+
     gap_skills = None
     sprint_plan = None
     market_skills_dict = None
@@ -23,8 +21,7 @@ def index():
     if request.method == "POST":
         user_input = request.form.get("user_skills")
         user_skills_list = [s.strip() for s in user_input.split(",")]
-        
-        # Now we update the variable if it's a POST request
+
         market_skills_dict = extract_top_skills("scraped_full_jobs.csv")
         
         if market_skills_dict:
@@ -33,8 +30,7 @@ def index():
             
             if gap_skills:
                 sprint_plan = generate_learning_sprint(gap_skills, API_KEY)
-            
-    # Now this will safely return 'None' on first load, and data after submission
+
     return render_template("index.html", gap_skills=gap_skills, sprint_plan=sprint_plan, chart_data=market_skills_dict)
 
 if __name__ == "__main__":

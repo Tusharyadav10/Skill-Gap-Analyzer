@@ -4,14 +4,11 @@ import json
 def generate_learning_sprint(missing_skills, api_key):
     print("Generating AI learning sprint... this might take a few seconds.")
     
-    # Configure the API
     client = genai.Client(api_key=api_key)
     
-    
-    # Join the skills into a string
+
     skills_string = ", ".join(missing_skills)
     
-    # The Prompt: Notice how heavily we restrict the output format!
     prompt = f"""
     The developer needs to learn the following skills to meet current market demand: {skills_string}.
     
@@ -32,20 +29,17 @@ def generate_learning_sprint(missing_skills, api_key):
         ) 
         
         raw_text = response.text.strip()
-        
-        # Sometimes AI adds markdown backticks anyway, let's clean them just in case
+
         if raw_text.startswith("```json"):
             raw_text = raw_text[7:-3]
-            
-        # Parse the string into a Python dictionary
+
         sprint_data = json.loads(raw_text)
         return sprint_data
         
     except Exception as e:
         print(f"⚠️ API Error encountered: {e}")
         print("Switching to mock data so development can continue...")
-        
-        # This is our mock JSON payload
+
         mock_sprint = {
             "week_1": {
                 "focus": f"Introduction to {missing_skills[0] if missing_skills else 'your first skill'}", 
